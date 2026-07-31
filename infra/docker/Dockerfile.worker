@@ -1,0 +1,48 @@
+# Filmo AI — worker service
+#
+# This is the media machine: FFmpeg is a hard requirement, not an optional
+# extra. Deployed separately from the API so a long render never competes with
+# request handling, and so the two can be scaled independently.
+
+FROM node:20-bookworm-slim AS base
+ENV PNPM_HOME=/pnpm
+ENV PATH="$PNPM_HOME:$PATH"
+RUN corepack enable && corepack prepare pnpm@9.12.3 --activate
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends ffmpeg openssl ca-certificates \
+  && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+
+FROM base AS deps
+COPY pnpm-workspace.yaml pnpm-lock.yaml package.json turbo.json tsconfig.base.json ./
+COPY packages/shared/package.json      packages/shared/
+COPY packages/config/package.json      packages/config/
+COPY packages/i18n/package.json        packages/i18n/
+COPY packages/database/package.json    packages/database/
+COPY packages/media/package.json       packages/media/
+COPY packages/providers/package.json   packages/providers/
+COPY packages/ui/package.json          packages/ui/
+COPY apps/api/package.json             apps/api/
+COPY apps/worker/package.json          apps/worker/
+COPY apps/telegram-bot/package.json    apps/telegram-bot/
+COPY apps/web/package.json             apps/web/
+RUN pnpm install --frozen-lockfile
+
+FROM deps AS build
+COPY . .
+RUN pnpm db:generate \
+  && pnpm --filter @filmo/worker... build \
+  && pnpm prune --prod
+
+FROM base AS runtime
+ENV NODE_ENV=production
+# Use the system FFmpeg rather than the bundled static build.
+ENV FFMPEG_PATH=/usr/bin/ffmpeg
+ENV FFPROBE_PATH=/usr/bin/ffprobe
+
+COPY --from=build /app /app
+
+RUN useradd --create-home --shell /bin/bash filmo && chown -R filmo:filmo /app
+USER filmo
+
+CMD ["pnpm", "--filter", "@filmo/worker", "start"]

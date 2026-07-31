@@ -1,0 +1,625 @@
+{
+  "meta": {
+    "localeName": "O'zbekcha",
+    "flag": "🇺🇿",
+    "htmlLang": "uz",
+    "dir": "ltr"
+  },
+  "brand": {
+    "name": "Filmo AI",
+    "tagline": "AI video-dublyaj platformasi"
+  },
+  "common": {
+    "start": "Boshlash",
+    "continue": "Davom etish",
+    "back": "Orqaga",
+    "cancel": "Bekor qilish",
+    "retry": "Qayta urinish",
+    "delete": "O'chirish",
+    "save": "Saqlash",
+    "close": "Yopish",
+    "download": "Yuklab olish",
+    "loading": "Yuklanmoqda…",
+    "search": "Qidirish",
+    "of": "/",
+    "yes": "Ha",
+    "no": "Yo'q",
+    "optional": "ixtiyoriy",
+    "required": "majburiy",
+    "copy": "Nusxalash",
+    "copied": "Nusxalandi",
+    "seconds": "soniya",
+    "minutes": "daqiqa",
+    "language": "Til",
+    "status": "Holat",
+    "created": "Yaratilgan",
+    "duration": "Davomiylik",
+    "size": "Hajm",
+    "preview": "Ko'rib chiqish",
+    "learnMore": "Batafsil",
+    "comingSoon": "Tez orada",
+    "unknown": "Noma'lum"
+  },
+  "nav": {
+    "features": "Imkoniyatlar",
+    "howItWorks": "Qanday ishlaydi",
+    "languages": "Tillar",
+    "future": "Kelajak",
+    "faq": "Savol-javob",
+    "pricing": "Narxlar",
+    "dashboard": "Boshqaruv paneli",
+    "signIn": "Kirish",
+    "signOut": "Chiqish",
+    "getStarted": "Boshlash",
+    "openMenu": "Menyuni ochish",
+    "closeMenu": "Menyuni yopish",
+    "selectLanguage": "Interfeys tilini tanlang"
+  },
+  "hero": {
+    "badge": "Sun'iy intellekt asosidagi dublyaj",
+    "title": "Videolaringiz dunyoning istalgan tilida gapirsin",
+    "subtitle": "Filmo AI videodagi nutqni aniqlaydi, tarjima qiladi va spikerlarga mos AI ovozlari bilan yangi dublyaj yaratadi.",
+    "cta": "Videoni dublyaj qilish",
+    "secondaryCta": "Qanday ishlashini ko'ring",
+    "stats": {
+      "languages": "{count} ta dublyaj tili",
+      "duration": "5 daqiqagacha video",
+      "speakers": "Ko'p spikerli dublyaj"
+    },
+    "disclosure": "Dublyajda sun'iy intellekt yaratgan ovozlardan foydalaniladi."
+  },
+  "upload": {
+    "dropzone": "Videoni shu yerga tashlang yoki qurilmadan tanlang",
+    "browse": "Fayl tanlash",
+    "limitDuration": "Maksimal davomiylik: 5 daqiqa",
+    "limitSize": "Maksimal hajm: {size}",
+    "formats": "Qo'llab-quvvatlanadigan formatlar: MP4, MOV, MKV, WEBM, AVI",
+    "uploading": "Yuklanmoqda… {percent}",
+    "uploaded": "Yuklandi",
+    "removeFile": "Faylni olib tashlash",
+    "dragActive": "Faylni qo'yib yuboring",
+    "errors": {
+      "tooLong": "Video 5 daqiqadan uzun. Iltimos, qisqaroq qism yuklang.",
+      "tooLarge": "Fayl hajmi juda katta ({size} dan oshmasligi kerak).",
+      "unsupported": "Bu format qo'llab-quvvatlanmaydi.",
+      "noAudio": "Videoda ovoz yo'q — dublyaj qilish mumkin emas.",
+      "generic": "Faylni yuklab bo'lmadi. Qayta urinib ko'ring."
+    }
+  },
+  "howItWorks": {
+    "title": "Qanday ishlaydi?",
+    "subtitle": "To'rt bosqichda tayyor dublyaj",
+    "steps": {
+      "upload": {
+        "title": "Videoni yuklang",
+        "description": "Web-sayt yoki Telegram bot orqali 5 daqiqagacha bo'lgan videoni yuboring."
+      },
+      "understand": {
+        "title": "Nutqni tushunamiz",
+        "description": "Nutq matnga aylantiriladi, spikerlar ajratiladi va har bir gapning vaqti belgilanadi."
+      },
+      "translate": {
+        "title": "Kontekst bilan tarjima",
+        "description": "Matn ma'no, ism-shariflar va atamalarni saqlagan holda tarjima qilinadi."
+      },
+      "dub": {
+        "title": "Dublyaj va montaj",
+        "description": "Har bir spikerga AI ovozi biriktiriladi, nutq original vaqtga moslanadi va video qayta yig'iladi."
+      }
+    }
+  },
+  "features": {
+    "title": "Mahsulot imkoniyatlari",
+    "subtitle": "MVP'da bugun ishlaydigan narsalar",
+    "items": {
+      "transcription": {
+        "title": "Aniq transkripsiya",
+        "description": "Nutq vaqt belgilari bilan matnga aylantiriladi."
+      },
+      "diarization": {
+        "title": "Spikerlarni ajratish",
+        "description": "Suhbatdagi har bir ovoz alohida spiker sifatida belgilanadi."
+      },
+      "contextTranslation": {
+        "title": "Kontekstli tarjima",
+        "description": "Qo'shni gaplar, atamalar va ohang hisobga olinadi."
+      },
+      "voiceMapping": {
+        "title": "Izchil ovoz biriktirish",
+        "description": "Bitta spiker butun video davomida bitta ovozda gapiradi."
+      },
+      "timing": {
+        "title": "Vaqtga moslash",
+        "description": "Tarjima original gap oralig'iga xavfsiz tezlik chegarasida joylashtiriladi."
+      },
+      "background": {
+        "title": "Fon ovozini saqlash",
+        "description": "Original audio fon qatlami sifatida qoladi va dialog vaqtida pasaytiriladi."
+      },
+      "multiSurface": {
+        "title": "Web va Telegram",
+        "description": "Bir xil pipeline saytda ham, botda ham ishlaydi."
+      },
+      "privacy": {
+        "title": "Nazorat sizda",
+        "description": "Loyihani va barcha fayllarni istalgan vaqtda o'chirib tashlashingiz mumkin."
+      }
+    }
+  },
+  "pipeline": {
+    "title": "Dublyaj pipeline'i",
+    "subtitle": "Har bir bosqich alohida bajariladi va progress real vaqtda ko'rsatiladi"
+  },
+  "languagesSection": {
+    "title": "Qo'llab-quvvatlanadigan tillar",
+    "subtitle": "Har bir tilning holati halol ko'rsatiladi",
+    "columns": {
+      "language": "Til",
+      "transcription": "Transkripsiya",
+      "tts": "AI ovoz",
+      "translation": "Tarjima"
+    },
+    "status": {
+      "supported": "Qo'llab-quvvatlanadi",
+      "experimental": "Sinov bosqichida",
+      "disabled": "Mavjud emas"
+    },
+    "statusHint": {
+      "supported": "Provayder tomonidan rasman qo'llab-quvvatlanadi.",
+      "experimental": "Texnik jihatdan ishlaydi, lekin sifat kafolatlanmaydi.",
+      "disabled": "Hozircha bu til uchun dublyaj taklif qilinmaydi."
+    },
+    "notes": {
+      "uz": "O'zbek tili uchun AI ovoz sifati provayder tomonidan rasman kafolatlanmagan. Natija sinov bosqichida deb qaraladi.",
+      "turkic": "Bu til uchun model qamrovi cheklangan bo'lishi mumkin — natijani tekshirib chiqing."
+    }
+  },
+  "limitations": {
+    "title": "MVP nima qila olmaydi",
+    "subtitle": "Biz mavjud bo'lmagan imkoniyatni va'da qilmaymiz",
+    "items": {
+      "lipSync": "Lab harakatiga mukammal moslash (lip-sync) yo'q.",
+      "voiceCloning": "Aktyorning aynan o'z ovozini avtomatik klonlash yo'q.",
+      "biometricDetection": "Yuz, jins yoki yoshni biometrik aniqlash yo'q.",
+      "studioGrade": "Bir bosishda kinostudiya darajasidagi natija kafolatlanmaydi.",
+      "ttsParity": "Barcha tillarda bir xil AI ovoz sifati kafolatlanmaydi.",
+      "vocalSeparation": "Original dialogni fon musiqasidan to'liq ajratish MVP'da yo'q."
+    }
+  },
+  "future": {
+    "title": "Kelajakdagi funksiyalar",
+    "subtitle": "Ustida ishlayotgan yo'nalishlarimiz",
+    "status": {
+      "soon": "Tez orada",
+      "research": "Tadqiqot bosqichida",
+      "planned": "Rejada"
+    },
+    "items": {
+      "lipSync": {
+        "title": "Lip-sync",
+        "description": "Dublyaj ovozini lab harakatiga moslashtirish."
+      },
+      "customVoice": {
+        "title": "Rozilik asosidagi custom voice",
+        "description": "Ovoz egasining yozma tasdig'i bilan shaxsiy ovoz profili."
+      },
+      "voiceCasting": {
+        "title": "Boshqariladigan voice casting",
+        "description": "Rolga mos ovoz tanlash uchun kengaytirilgan boshqaruv."
+      },
+      "realtime": {
+        "title": "Jonli Realtime tarjima",
+        "description": "Efir va qo'ng'iroqlarni real vaqtda tarjima qilish."
+      },
+      "subtitles": {
+        "title": "Subtitle eksporti",
+        "description": "SRT va VTT formatlarida yuklab olish."
+      },
+      "multiTrack": {
+        "title": "Multi-track audio",
+        "description": "Dialog, fon va musiqani alohida trek sifatida eksport qilish."
+      },
+      "manualEdit": {
+        "title": "Tarjimani qo'lda tahrirlash",
+        "description": "Har bir segment matnini o'zgartirib qayta generatsiya qilish."
+      },
+      "timelineEditor": {
+        "title": "Timeline editor",
+        "description": "Segmentlarni vaqt o'qi bo'ylab siljitish va tahrirlash."
+      },
+      "teamWorkspace": {
+        "title": "Jamoa uchun workspace",
+        "description": "Loyihalarni birgalikda boshqarish va rollar."
+      },
+      "apiAccess": {
+        "title": "API kirish",
+        "description": "Dublyajni o'z tizimingizga ulash uchun ochiq API."
+      },
+      "longForm": {
+        "title": "Uzoq metrajli videolar",
+        "description": "5 daqiqadan uzun kontentni qayta ishlash."
+      },
+      "vocalSeparation": {
+        "title": "Vokal separatsiyasi",
+        "description": "Original nutqni fon musiqasidan sifatli ajratish."
+      },
+      "mobileApp": {
+        "title": "Mobil ilova",
+        "description": "iOS va Android uchun mahalliy ilova."
+      }
+    }
+  },
+  "security": {
+    "title": "Xavfsizlik va rozilik",
+    "subtitle": "Fayllaringiz va huquqlaringiz qanday himoyalanadi",
+    "items": {
+      "consent": {
+        "title": "Rozilik majburiy",
+        "description": "Dublyajni boshlashdan oldin kontent huquqi va AI ovoz haqidagi ogohlantirishni tasdiqlaysiz."
+      },
+      "noCloning": {
+        "title": "Roziliksiz ovoz klonlash yo'q",
+        "description": "Biz hech kimning ovozini uning ruxsatisiz qayta yaratmaymiz."
+      },
+      "retention": {
+        "title": "Cheklangan saqlash muddati",
+        "description": "Media fayllar sozlangan muddatdan so'ng avtomatik o'chiriladi."
+      },
+      "deletion": {
+        "title": "To'liq o'chirish",
+        "description": "Loyihani o'chirsangiz, unga tegishli barcha fayllar ham o'chiriladi."
+      },
+      "transport": {
+        "title": "Shifrlangan uzatish",
+        "description": "Barcha yuklash va yuklab olish havolalari HTTPS orqali va vaqtinchalik amal qiladi."
+      },
+      "disclosure": {
+        "title": "Ochiq disclosure",
+        "description": "Har bir natija yonida ovoz AI tomonidan yaratilgani aniq ko'rsatiladi."
+      }
+    }
+  },
+  "faq": {
+    "title": "Ko'p so'raladigan savollar",
+    "items": {
+      "duration": {
+        "question": "Qanday uzunlikdagi videolarni yuklash mumkin?",
+        "answer": "MVP'da maksimal 5 daqiqa. Cheklov ham brauzerda, ham serverda tekshiriladi."
+      },
+      "lipSync": {
+        "question": "Lab harakati mos keladimi?",
+        "answer": "Yo'q. MVP'da lip-sync yo'q. Nutq original vaqt oralig'iga moslashtiriladi, lekin lab harakati o'zgarmaydi."
+      },
+      "voiceClone": {
+        "question": "Mening ovozimni klonlay olasizmi?",
+        "answer": "Hozircha yo'q. Custom voice faqat ovoz egasining yozma roziligi va provayder ruxsati bilan kelajakda qo'shiladi."
+      },
+      "uzbek": {
+        "question": "O'zbek tilidagi dublyaj sifati qanday?",
+        "answer": "O'zbek tili uchun AI ovoz sinov bosqichida. U ishlaydi, lekin sifat rasman kafolatlanmaydi va biz buni interfeysda ochiq ko'rsatamiz."
+      },
+      "background": {
+        "question": "Fon musiqasi saqlanadimi?",
+        "answer": "Original audio fon qatlami sifatida saqlanadi va dialog paytida pasaytiriladi. Original nutqni to'liq olib tashlashni MVP kafolatlamaydi."
+      },
+      "privacy": {
+        "question": "Videolarim nima bo'ladi?",
+        "answer": "Fayllar object storage'da saqlanadi va sozlangan muddatdan keyin o'chiriladi. Loyihani istalgan vaqtda o'zingiz ham o'chirishingiz mumkin."
+      },
+      "telegram": {
+        "question": "Telegram bot bilan farqi bormi?",
+        "answer": "Yo'q. Bot va sayt bitta pipeline, bitta baza va bitta til registridan foydalanadi."
+      },
+      "speakers": {
+        "question": "Bir nechta spiker bo'lsa-chi?",
+        "answer": "Spikerlar avtomatik ajratiladi va har biriga alohida AI ovozi biriktiriladi. Ovozlarni o'zingiz almashtira olasiz."
+      }
+    }
+  },
+  "footer": {
+    "product": "Mahsulot",
+    "company": "Kompaniya",
+    "legal": "Huquqiy",
+    "privacy": "Maxfiylik siyosati",
+    "terms": "Foydalanish shartlari",
+    "dataDeletion": "Ma'lumotlarni o'chirish",
+    "docs": "Hujjatlar",
+    "contact": "Bog'lanish",
+    "rights": "Barcha huquqlar himoyalangan.",
+    "disclosure": "Ushbu videodagi dublyaj ovozi sun'iy intellekt yordamida yaratilgan.",
+    "builtWith": "Filmo AI — MVP versiyasi"
+  },
+  "auth": {
+    "signIn": {
+      "title": "Hisobga kirish",
+      "subtitle": "Loyihalaringizni davom ettiring",
+      "submit": "Kirish",
+      "noAccount": "Hisobingiz yo'qmi?",
+      "createOne": "Ro'yxatdan o'ting"
+    },
+    "signUp": {
+      "title": "Ro'yxatdan o'tish",
+      "subtitle": "Birinchi dublyajingizni yarating",
+      "submit": "Hisob yaratish",
+      "haveAccount": "Hisobingiz bormi?",
+      "signInInstead": "Kirish"
+    },
+    "fields": {
+      "email": "Email",
+      "password": "Parol",
+      "name": "Ismingiz",
+      "passwordHint": "Kamida 8 ta belgi"
+    },
+    "errors": {
+      "invalidCredentials": "Email yoki parol noto'g'ri.",
+      "emailTaken": "Bu email allaqachon ro'yxatdan o'tgan.",
+      "weakPassword": "Parol kamida 8 ta belgidan iborat bo'lishi kerak.",
+      "generic": "Kirishda xatolik yuz berdi."
+    }
+  },
+  "dashboard": {
+    "title": "Boshqaruv paneli",
+    "greeting": "Xush kelibsiz, {name}",
+    "newProject": "Yangi dublyaj",
+    "recentProjects": "So'nggi loyihalar",
+    "allProjects": "Barcha loyihalar",
+    "empty": {
+      "title": "Hali loyiha yo'q",
+      "description": "Birinchi videongizni yuklang va uni boshqa tilda gapirtiring.",
+      "action": "Birinchi dublyajni yaratish"
+    },
+    "stats": {
+      "total": "Jami loyihalar",
+      "completed": "Tayyor",
+      "processing": "Ishlanmoqda",
+      "failed": "Xatolik"
+    },
+    "settings": {
+      "title": "Sozlamalar",
+      "interfaceLanguage": "Interfeys tili",
+      "defaultTargetLanguage": "Standart dublyaj tili",
+      "account": "Hisob",
+      "dangerZone": "Xavfli hudud",
+      "deleteAccount": "Hisobni o'chirish",
+      "deleteAccountHint": "Barcha loyihalar, fayllar va transkriptlar butunlay o'chiriladi.",
+      "saved": "Sozlamalar saqlandi"
+    }
+  },
+  "wizard": {
+    "title": "Yangi dublyaj",
+    "steps": {
+      "upload": "Video",
+      "languages": "Tillar",
+      "voices": "Ovozlar",
+      "confirm": "Tasdiqlash"
+    },
+    "sourceLanguage": {
+      "title": "Videoning asl tili",
+      "auto": "Avtomatik aniqlash",
+      "autoHint": "Nutq tili birinchi bosqichda aniqlanadi.",
+      "manual": "Qo'lda tanlash"
+    },
+    "targetLanguage": {
+      "title": "Dublyaj tili",
+      "hint": "Video qaysi tilda gapirishini tanlang."
+    },
+    "voices": {
+      "title": "Spiker va ovozlar",
+      "hint": "Spikerlar birinchi bosqichdan keyin aniqlanadi. Hozir standart ovozlarni tanlashingiz mumkin — natijada ularni almashtirasiz.",
+      "speaker": "Spiker {index}",
+      "voice": "Ovoz",
+      "playPreview": "Ovozni tinglash",
+      "autoAssign": "Avtomatik biriktirish",
+      "note": "Ovoz tavsiyasi faqat audio xususiyatlariga asoslangan yumshoq taklif. Biz jins yoki yoshni aniqlamaymiz."
+    },
+    "consent": {
+      "title": "Rozilik",
+      "contentRights": "Men ushbu videodan foydalanish huquqiga egaman.",
+      "aiDisclosure": "Dublyaj ovozi sun'iy intellekt tomonidan yaratilishini tushunaman.",
+      "required": "Davom etish uchun ikkala bandni tasdiqlang."
+    },
+    "submit": "Dublyajni boshlash",
+    "experimentalWarning": "Diqqat: tanlangan til uchun AI ovoz sinov bosqichida. Sifat kafolatlanmaydi."
+  },
+  "processing": {
+    "title": "Video qayta ishlanmoqda",
+    "subtitle": "Bu sahifani yopib ketishingiz mumkin — jarayon serverda davom etadi.",
+    "currentStage": "Hozirgi bosqich",
+    "completedStages": "Bajarilgan bosqichlar",
+    "estimated": "Taxminiy qolgan vaqt: {time}",
+    "cancel": "Jarayonni bekor qilish",
+    "cancelConfirm": "Rostdan ham bekor qilasizmi? Bajarilgan ish yo'qoladi.",
+    "cancelled": "Jarayon bekor qilindi.",
+    "failed": "Jarayonda xatolik yuz berdi.",
+    "retry": "Qayta urinish",
+    "demoBanner": "Demo rejim: natija haqiqiy AI modellari bilan emas, offline test adapterlari bilan yaratilmoqda."
+  },
+  "result": {
+    "title": "Dublyaj tayyor",
+    "original": "Original",
+    "dubbed": "Dublyaj",
+    "download": "MP4 yuklab olish",
+    "downloadHint": "Havola {time} davomida amal qiladi.",
+    "transcript": "Transkript",
+    "sourceText": "Asl matn",
+    "translatedText": "Tarjima",
+    "speakers": "Spikerlar",
+    "changeVoice": "Ovozni almashtirish",
+    "regenerate": "Qayta generatsiya",
+    "regenerateHint": "Ovozlarni o'zgartirgandan so'ng dublyajni qayta yarating.",
+    "newLanguage": "Boshqa tilga dublyaj",
+    "disclosure": "Ushbu videodagi dublyaj ovozi sun'iy intellekt yordamida yaratilgan.",
+    "overflowWarning": "Ba'zi gaplar original vaqt oralig'iga to'liq sig'madi. Tarjimani qisqartirib qayta urinib ko'ring.",
+    "experimentalNote": "Bu til uchun AI ovoz sinov bosqichida — natijani tekshirib chiqing.",
+    "demoNote": "Bu natija demo rejimda, offline test adapterlari bilan yaratilgan. Bu haqiqiy AI dublyaj emas.",
+    "expired": "Bu loyiha muddati tugagan va fayllar o'chirilgan."
+  },
+  "project": {
+    "detail": "Loyiha tafsilotlari",
+    "history": "Tarix",
+    "deleteConfirm": "Loyihani va barcha fayllarni o'chirasizmi?",
+    "deleted": "Loyiha o'chirildi.",
+    "sourceLanguage": "Asl til",
+    "targetLanguage": "Dublyaj tili",
+    "detected": "aniqlangan",
+    "source": {
+      "web": "Sayt",
+      "telegram": "Telegram",
+      "api": "API"
+    }
+  },
+  "privacy": {
+    "title": "Maxfiylik siyosati",
+    "updated": "Yangilangan: {date}",
+    "sections": {
+      "whatWeStore": {
+        "title": "Nimalarni saqlaymiz",
+        "body": "Hisobingiz uchun email va parol xeshi; yuklagan video fayllaringiz; ulardan olingan audio, transkript va tarjima matni; tayyor dublyaj fayli; jarayon holati va xatolik kodlari."
+      },
+      "howLong": {
+        "title": "Qancha muddat",
+        "body": "Media fayllar sozlangan saqlash muddati (standart 72 soat) tugagach avtomatik o'chiriladi. Loyiha metama'lumotlari siz o'chirmaguningizcha saqlanadi."
+      },
+      "training": {
+        "title": "Model treningi",
+        "body": "Yuklangan videolaringiz Filmo AI tomonidan model o'qitish uchun ishlatilmaydi. Provayderning ma'lumotlarni qayta ishlash siyosati uchun uning shartlariga qarang."
+      },
+      "sharing": {
+        "title": "Uchinchi tomonlar",
+        "body": "Audio va matn dublyajni bajarish uchun AI provayderiga yuboriladi. Boshqa maqsadda uchinchi tomonlarga berilmaydi."
+      },
+      "rights": {
+        "title": "Sizning huquqlaringiz",
+        "body": "Istalgan loyihani va u bilan bog'liq barcha fayllarni o'chirishingiz mumkin. Hisobni o'chirish barcha ma'lumotlarni o'chiradi."
+      },
+      "consent": {
+        "title": "Rozilik",
+        "body": "Har bir dublyaj oldidan kontent huquqi va AI ovoz haqidagi rozilik yozib qo'yiladi."
+      }
+    },
+    "deleteData": {
+      "title": "Ma'lumotlarimni o'chirish",
+      "description": "Bu amal barcha loyihalar, media fayllar, transkriptlar va hisobingizni butunlay o'chiradi. Bekor qilib bo'lmaydi.",
+      "confirmLabel": "Tasdiqlash uchun \"O'CHIRISH\" deb yozing",
+      "confirmWord": "O'CHIRISH",
+      "submit": "Hammasini o'chirish",
+      "done": "Ma'lumotlaringiz o'chirildi."
+    }
+  },
+  "stages": {
+    "UPLOADED": "Video qabul qilindi",
+    "VALIDATING": "Fayl tekshirilmoqda",
+    "EXTRACTING_AUDIO": "Audio ajratilmoqda",
+    "TRANSCRIBING": "Nutq matnga aylantirilmoqda",
+    "DIARIZING": "Spikerlar ajratilmoqda",
+    "TRANSLATING": "Matn tarjima qilinmoqda",
+    "GENERATING_VOICES": "AI ovozlari yaratilmoqda",
+    "ALIGNING_AUDIO": "Nutq vaqtga moslanmoqda",
+    "MIXING": "Audio miksovka qilinmoqda",
+    "RENDERING_VIDEO": "Video yig'ilmoqda",
+    "UPLOADING_RESULT": "Natija yuklanmoqda",
+    "COMPLETED": "Tayyor",
+    "FAILED": "Xatolik",
+    "CANCELLED": "Bekor qilindi",
+    "EXPIRED": "Muddati tugagan"
+  },
+  "errors": {
+    "VIDEO_TOO_LONG": "Video juda uzun. Maksimal davomiylik — {maxDurationSeconds} soniya.",
+    "FILE_TOO_LARGE": "Fayl hajmi juda katta.",
+    "UNSUPPORTED_FORMAT": "Bu video format qo'llab-quvvatlanmaydi.",
+    "NO_AUDIO_TRACK": "Videoda ovoz yo'q — dublyaj qilib bo'lmaydi.",
+    "CORRUPT_MEDIA": "Fayl buzilgan yoki o'qib bo'lmaydi.",
+    "LANGUAGE_NOT_SUPPORTED": "Tanlangan til juftligi qo'llab-quvvatlanmaydi.",
+    "CONSENT_REQUIRED": "Davom etish uchun roziliklarni tasdiqlang.",
+    "VALIDATION_ERROR": "Yuborilgan ma'lumotlar noto'g'ri.",
+    "AUDIO_EXTRACTION_FAILED": "Videodan audio ajratib bo'lmadi.",
+    "TRANSCRIPTION_FAILED": "Nutqni matnga aylantirib bo'lmadi. Qayta urinib ko'ring.",
+    "DIARIZATION_FAILED": "Spikerlarni ajratib bo'lmadi.",
+    "TRANSLATION_FAILED": "Tarjima amalga oshmadi. Qayta urinib ko'ring.",
+    "TTS_FAILED": "AI ovozini yaratib bo'lmadi. Qayta urinib ko'ring.",
+    "ALIGNMENT_FAILED": "Nutqni vaqtga moslashtirib bo'lmadi.",
+    "MIXING_FAILED": "Audio miksovkasida xatolik.",
+    "RENDER_FAILED": "Videoni yig'ishda xatolik.",
+    "STORAGE_FAILED": "Faylni saqlashda xatolik.",
+    "JOB_CANCELLED": "Jarayon bekor qilindi.",
+    "JOB_EXPIRED": "Loyiha muddati tugagan.",
+    "JOB_NOT_RETRYABLE": "Bu jarayonni qayta ishga tushirib bo'lmaydi.",
+    "UNAUTHORIZED": "Iltimos, hisobga kiring.",
+    "FORBIDDEN": "Bu amalga ruxsat yo'q.",
+    "NOT_FOUND": "Topilmadi.",
+    "RATE_LIMITED": "Juda ko'p so'rov. Biroz kutib turing.",
+    "QUOTA_EXCEEDED": "Limit tugadi.",
+    "PROVIDER_UNAVAILABLE": "AI xizmati vaqtincha mavjud emas.",
+    "INTERNAL_ERROR": "Kutilmagan xatolik. Qayta urinib ko'ring."
+  },
+  "voices": {
+    "marin": "Iliq va tabiiy, hikoya uchun qulay",
+    "cedar": "Chuqur va bosiq, jiddiy kontent uchun",
+    "alloy": "Neytral va aniq",
+    "ash": "Quruq va ishonchli",
+    "ballad": "Yumshoq va ohangdor",
+    "coral": "Yorqin va do'stona",
+    "echo": "Tinch va o'lchovli",
+    "fable": "Ifodali, hikoyachi ohang",
+    "nova": "Energiyali va yosh",
+    "onyx": "Past va vazmin",
+    "sage": "Xotirjam va ishonarli",
+    "shimmer": "Yengil va samimiy",
+    "verse": "Moslashuvchan va tabiiy"
+  },
+  "bot": {
+    "welcome": "Salom! Men Filmo AI botiman. 🎬\n\nMenga video yuboring — men undagi nutqni tanib, tarjima qilaman va yangi tilda AI ovozi bilan dublyaj qilaman.\n\nAvval interfeys tilini tanlang:",
+    "chooseLanguage": "Interfeys tilini tanlang:",
+    "languageSet": "Til o'zgartirildi ✅",
+    "explain": "Men nima qila olaman:\n\n• Videodagi nutqni matnga aylantiraman\n• Spikerlarni ajrataman\n• Matnni tanlagan tilingizga tarjima qilaman\n• Har bir spikerga AI ovozi biriktiraman\n• Nutqni original vaqtga moslab yangi video yig'aman\n\nCheklovlar:\n• Maksimal 5 daqiqa\n• Lip-sync yo'q\n• Ovoz klonlash yo'q",
+    "sendVideo": "Endi menga videoni yuboring 📹\n\nMaksimal davomiylik: 5 daqiqa\nMaksimal hajm: {size}",
+    "videoReceived": "Video qabul qilindi ✅\nTekshirilmoqda…",
+    "askSourceLanguage": "Videoning asl tili qaysi?",
+    "autoDetect": "🔍 Avtomatik aniqlash",
+    "askTargetLanguage": "Qaysi tilga dublyaj qilamiz?",
+    "askConsent": "Davom etishdan oldin tasdiqlang:\n\n1️⃣ Men ushbu videodan foydalanish huquqiga egaman.\n2️⃣ Dublyaj ovozi sun'iy intellekt tomonidan yaratilishini tushunaman.",
+    "consentAccept": "✅ Tasdiqlayman",
+    "consentDecline": "❌ Bekor qilish",
+    "consentRequired": "Davom etish uchun roziliklarni tasdiqlashingiz kerak.",
+    "jobCreated": "Dublyaj boshlandi 🚀",
+    "progress": "{stage}\n{bar} {percent}%",
+    "done": "Dublyaj tayyor! 🎉\n\n{disclosure}",
+    "sendingFile": "Fayl yuborilmoqda…",
+    "tooBigForTelegram": "Fayl Telegram limitidan katta. Quyidagi havola orqali yuklab oling:\n{url}\n\nHavola {hours} soat amal qiladi.",
+    "downloadLink": "⬇️ Yuklab olish",
+    "again": "Yana bir video dublyaj qilamizmi?",
+    "buttons": {
+      "sendVideo": "📹 Videoni yuborish",
+      "changeLanguage": "🌐 Tilni o'zgartirish",
+      "cancel": "❌ Bekor qilish",
+      "checkStatus": "🔄 Holatni tekshirish",
+      "retry": "♻️ Qayta urinish",
+      "newDub": "✨ Yangi dublyaj",
+      "help": "❓ Yordam",
+      "privacy": "🔒 Maxfiylik",
+      "deleteData": "🗑 Ma'lumotlarimni o'chirish",
+      "back": "◀️ Orqaga"
+    },
+    "help": "Buyruqlar:\n/start — boshlash\n/lang — interfeys tilini o'zgartirish\n/status — joriy dublyaj holati\n/cancel — jarayonni bekor qilish\n/privacy — maxfiylik ma'lumoti\n/delete — ma'lumotlarimni o'chirish\n/help — shu xabar\n\nSavolingiz bo'lsa, videoni yuborib ko'ring — men qolganini tushuntiraman.",
+    "privacy": "🔒 Maxfiylik\n\n• Yuborgan videongiz dublyaj qilish uchun serverda vaqtincha saqlanadi.\n• Media fayllar {hours} soatdan keyin avtomatik o'chiriladi.\n• Videolaringiz model o'qitish uchun ishlatilmaydi.\n• /delete buyrug'i bilan barcha ma'lumotlaringizni o'chirishingiz mumkin.\n\nDublyaj ovozi sun'iy intellekt tomonidan yaratiladi.",
+    "deleteConfirm": "Barcha loyihalaringiz va fayllaringiz o'chiriladi. Tasdiqlaysizmi?",
+    "deleteDone": "Ma'lumotlaringiz o'chirildi ✅",
+    "cancelled": "Bekor qilindi.",
+    "noActiveJob": "Hozirda faol dublyaj yo'q.",
+    "statusLine": "Loyiha: {title}\nHolat: {stage}\nProgress: {percent}%",
+    "errors": {
+      "notVideo": "Bu video emas. Iltimos, video fayl yuboring 📹",
+      "tooLong": "Video 5 daqiqadan uzun. Qisqaroq qism yuboring.",
+      "tooLarge": "Fayl juda katta. Telegram orqali {size} gacha yuborish mumkin. Kattaroq fayllar uchun saytdan foydalaning: {url}",
+      "downloadFailed": "Faylni yuklab bo'lmadi. Qayta urinib ko'ring.",
+      "generic": "Xatolik yuz berdi. Qayta urinib ko'ring."
+    },
+    "experimentalWarning": "⚠️ Diqqat: bu til uchun AI ovoz sinov bosqichida. Sifat kafolatlanmaydi."
+  },
+  "a11y": {
+    "skipToContent": "Asosiy kontentga o'tish",
+    "progressLabel": "Dublyaj jarayoni {percent} foiz bajarildi",
+    "videoPlayer": "Video pleyer",
+    "loadingContent": "Kontent yuklanmoqda"
+  }
+}

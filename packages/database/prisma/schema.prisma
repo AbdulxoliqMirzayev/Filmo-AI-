@@ -1,0 +1,455 @@
+// Filmo AI — data model
+//
+// Conventions:
+//  - Every project belongs to exactly one user; ownership is checked on every
+//    read path (see `assertOwnership`).
+//  - Storage keys are stored, signed URLs are NOT. A signed URL is minted on
+//    demand and never persisted or logged.
+//  - Timestamps are UTC. `expiresAt` drives retention cleanup.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// Identity
+// ---------------------------------------------------------------------------
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  /// scrypt hash — never a plaintext password, never logged.
+  passwordHash String?
+  name         String?
+  role         UserRole @default(USER)
+  locale       String   @default("uz")
+  /// Default dubbing target so the wizard can pre-fill it.
+  defaultTargetLanguage String?
+  /// Anonymous demo accounts get a hard quota instead of unlimited access.
+  isAnonymous  Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  lastSeenAt   DateTime?
+
+  accounts      Account[]
+  sessions      Session[]
+  projects      Project[]
+  telegramUsers TelegramUser[]
+  consents      ConsentRecord[]
+  usage         UsageRecord[]
+
+  @@index([createdAt])
+}
+
+/// OAuth / external provider mapping. Kept generic so Auth.js or a Telegram
+/// login can be attached later without a migration of the User table.
+model Account {
+  id                String   @id @default(cuid())
+  userId            String
+  provider          String
+  providerAccountId String
+  type              String   @default("oauth")
+  /// Encrypted or short-lived tokens only. Never log the contents.
+  accessToken       String?
+  refreshToken      String?
+  expiresAt         DateTime?
+  createdAt         DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  userId       String
+  /// SHA-256 of the session token; the raw token only ever lives in the cookie.
+  tokenHash    String   @unique
+  userAgent    String?
+  ipHash       String?
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+  lastUsedAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+// ---------------------------------------------------------------------------
+// Projects & media
+// ---------------------------------------------------------------------------
+
+enum ProjectSource {
+  WEB
+  TELEGRAM
+  API
+}
+
+enum CapabilityStatus {
+  SUPPORTED
+  EXPERIMENTAL
+  DISABLED
+}
+
+model Project {
+  id     String @id @default(cuid())
+  userId String
+
+  title            String
+  source           ProjectSource @default(WEB)
+  /// null = auto-detect requested by the user.
+  sourceLanguage   String?
+  /// Filled in by the transcription stage when auto-detection was used.
+  detectedLanguage String?
+  targetLanguage   String
+  capabilityStatus CapabilityStatus @default(SUPPORTED)
+  /// e.g. ["tts:uz"] — surfaced verbatim as honest capability notices.
+  capabilityWarnings String[] @default([])
+
+  durationMs Int?
+  /// True when this project was produced by the offline mock adapters.
+  demoMode   Boolean @default(false)
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  /// Retention deadline for the media assets of this project.
+  expiresAt DateTime?
+  deletedAt DateTime?
+
+  user     User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  assets   MediaAsset[]
+  jobs     DubJob[]
+  speakers Speaker[]
+  segments TranscriptSegment[]
+  consents ConsentRecord[]
+  usage    UsageRecord[]
+
+  @@index([userId, createdAt])
+  @@index([expiresAt])
+}
+
+enum MediaKind {
+  ORIGINAL_VIDEO
+  EXTRACTED_AUDIO
+  DUB_TRACK
+  DUBBED_VIDEO
+  THUMBNAIL
+}
+
+model MediaAsset {
+  id        String    @id @default(cuid())
+  projectId String
+  kind      MediaKind
+
+  /// Random object key inside the bucket. NOT a URL — signed URLs are minted
+  /// on demand and never stored.
+  storageKey       String
+  originalFilename String?
+  contentType      String?
+  sizeBytes        BigInt?
+  durationMs       Int?
+  container        String?
+  videoCodec       String?
+  audioCodec       String?
+  width            Int?
+  height            Int?
+  hasAudio         Boolean?
+  checksum         String?
+
+  createdAt DateTime @default(now())
+  deletedAt DateTime?
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId, kind])
+  @@index([projectId])
+}
+
+// ---------------------------------------------------------------------------
+// Jobs
+// ---------------------------------------------------------------------------
+
+enum JobStatus {
+  UPLOADED
+  VALIDATING
+  EXTRACTING_AUDIO
+  TRANSCRIBING
+  DIARIZING
+  TRANSLATING
+  GENERATING_VOICES
+  ALIGNING_AUDIO
+  MIXING
+  RENDERING_VIDEO
+  UPLOADING_RESULT
+  COMPLETED
+  FAILED
+  CANCELLED
+  EXPIRED
+}
+
+model DubJob {
+  id        String    @id @default(cuid())
+  projectId String
+
+  status   JobStatus @default(UPLOADED)
+  progress Int       @default(0)
+
+  attempt     Int @default(0)
+  maxAttempts Int @default(3)
+
+  /// Stable ErrorCode from @filmo/shared. Localised on the client, so no
+  /// user-facing text (and no stack trace) is stored here.
+  errorCode   String?
+  /// Short internal note for operators. Never returned to end users.
+  errorDetail String?
+
+  /// Set when the user asks to cancel; the worker checks it between stages.
+  cancelRequested Boolean @default(false)
+
+  /// Provider/model metadata actually used, for reproducibility and cost audit.
+  providerMode String?
+  modelsUsed   Json?
+
+  /// Idempotency key from the client, so a double-tap cannot double-charge.
+  idempotencyKey String? @unique
+
+  queuedAt   DateTime?
+  startedAt  DateTime?
+  finishedAt DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  project Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  events  JobEvent[]
+
+  @@index([projectId, createdAt])
+  @@index([status])
+}
+
+model JobEvent {
+  id    String @id @default(cuid())
+  jobId String
+
+  status   JobStatus
+  progress Int       @default(0)
+  /// i18n key (`stages.TRANSCRIBING`) — the client localises it.
+  messageKey String
+  errorCode  String?
+  durationMs Int?
+  /// Redacted, user-safe metadata only.
+  meta       Json?
+
+  createdAt DateTime @default(now())
+
+  job DubJob @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@index([jobId, createdAt])
+}
+
+// ---------------------------------------------------------------------------
+// Transcript
+// ---------------------------------------------------------------------------
+
+model Speaker {
+  id        String @id @default(cuid())
+  projectId String
+
+  /// Provider-agnostic label, e.g. SPEAKER_00.
+  speakerKey String
+  label      String
+  voiceId    String
+  colorIndex Int    @default(0)
+
+  totalSpeakingMs Int @default(0)
+  segmentCount    Int @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project  Project             @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  segments TranscriptSegment[]
+
+  @@unique([projectId, speakerKey])
+  @@index([projectId])
+}
+
+model TranscriptSegment {
+  id        String  @id @default(cuid())
+  projectId String
+  speakerId String?
+
+  /// Stable ordinal used to correlate provider responses across retries.
+  index      Int
+  speakerKey String
+  startMs    Int
+  endMs      Int
+  sourceText String
+  confidence Float?
+
+  /// Set by the TTS stage so the result page can flag lines that did not fit.
+  ttsDurationMs Int?
+  tempoFactor   Float?
+  overflow      Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project     Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  speaker     Speaker?      @relation(fields: [speakerId], references: [id], onDelete: SetNull)
+  translation Translation?
+
+  @@unique([projectId, index])
+  @@index([projectId, startMs])
+}
+
+model Translation {
+  id        String @id @default(cuid())
+  segmentId String @unique
+
+  targetLanguage String
+  translatedText String
+  /// True when a human edited the machine translation.
+  edited         Boolean @default(false)
+  model          String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  segment TranscriptSegment @relation(fields: [segmentId], references: [id], onDelete: Cascade)
+}
+
+model VoicePreset {
+  id             String  @id @default(cuid())
+  /// Stable public id, e.g. `openai:marin`.
+  key            String  @unique
+  provider       String
+  providerVoiceId String
+  displayName    String
+  /// Soft perceptual label ONLY — never a biometric claim about a person.
+  timbre         String  @default("neutral")
+  descriptionKey String
+  previewKey     String?
+  enabled        Boolean @default(true)
+  sortOrder      Int     @default(0)
+
+  createdAt DateTime @default(now())
+}
+
+// ---------------------------------------------------------------------------
+// Telegram
+// ---------------------------------------------------------------------------
+
+model TelegramUser {
+  id         String @id @default(cuid())
+  /// Telegram numeric id as a string — it exceeds 32-bit range.
+  telegramId String @unique
+  userId     String?
+
+  username    String?
+  firstName   String?
+  locale      String  @default("uz")
+  isBlocked   Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user     User?             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sessions TelegramSession[]
+
+  @@index([userId])
+}
+
+model TelegramSession {
+  id             String @id @default(cuid())
+  telegramUserId String
+  chatId         String
+
+  /// Conversation state machine; survives a bot restart because it lives here.
+  state String @default("IDLE")
+  /// Validated against telegramSessionDataSchema before use.
+  data  Json   @default("{}")
+
+  /// The single status message we keep editing instead of spamming new ones.
+  statusMessageId Int?
+  lastProgress    Int?
+  lastEditAt      DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  telegramUser TelegramUser @relation(fields: [telegramUserId], references: [id], onDelete: Cascade)
+
+  @@unique([telegramUserId, chatId])
+  @@index([chatId])
+}
+
+// ---------------------------------------------------------------------------
+// Compliance & usage
+// ---------------------------------------------------------------------------
+
+enum ConsentKind {
+  CONTENT_RIGHTS
+  AI_DISCLOSURE
+  VOICE_CLONING
+}
+
+model ConsentRecord {
+  id        String @id @default(cuid())
+  userId    String
+  projectId String?
+
+  kind      ConsentKind
+  granted   Boolean
+  /// `web`, `telegram` or `api` — where consent was captured.
+  surface   String
+  /// Hashed, never the raw IP.
+  ipHash    String?
+  userAgent String?
+
+  createdAt DateTime @default(now())
+
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  project Project? @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([projectId])
+}
+
+model UsageRecord {
+  id        String  @id @default(cuid())
+  userId    String
+  projectId String?
+
+  provider  String
+  model     String
+  operation String
+
+  inputTokens  Int?
+  outputTokens Int?
+  audioSeconds Float?
+  characters   Int?
+  latencyMs    Int?
+  /// ESTIMATED cost in USD — derived from a local price table, not an invoice.
+  estimatedCostUsd Decimal? @db.Decimal(12, 6)
+
+  createdAt DateTime @default(now())
+
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  project Project? @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([projectId])
+}

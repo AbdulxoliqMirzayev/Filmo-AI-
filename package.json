@@ -1,0 +1,50 @@
+{
+  "name": "filmo-ai",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@9.12.3",
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "//fallback": "pnpm -r runs the same tasks in topological order. Use these when the Turborepo native binary cannot execute (e.g. a Windows Application Control policy blocks unsigned .exe files).",
+    "build:seq": "pnpm -r --workspace-concurrency=1 run build",
+    "lint:seq": "pnpm -r --workspace-concurrency=1 run lint",
+    "typecheck:seq": "pnpm -r --workspace-concurrency=1 run typecheck",
+    "test:seq": "pnpm -r --workspace-concurrency=1 run test",
+    "verify": "pnpm typecheck:seq && pnpm lint:seq && pnpm test:seq && pnpm build:seq",
+    "test:e2e": "pnpm --filter @filmo/web test:e2e",
+    "clean": "turbo run clean && rimraf node_modules",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,yml,yaml}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md,yml,yaml}\"",
+    "db:generate": "pnpm --filter @filmo/database db:generate",
+    "db:migrate": "pnpm --filter @filmo/database db:migrate",
+    "db:migrate:deploy": "pnpm --filter @filmo/database db:migrate:deploy",
+    "db:validate": "pnpm --filter @filmo/database db:validate",
+    "db:seed": "pnpm --filter @filmo/database db:seed",
+    "db:studio": "pnpm --filter @filmo/database db:studio",
+    "api": "pnpm --filter @filmo/api dev",
+    "worker": "pnpm --filter @filmo/worker dev",
+    "bot": "pnpm --filter @filmo/telegram-bot dev",
+    "web": "pnpm --filter @filmo/web dev",
+    "infra:up": "docker compose up -d",
+    "infra:down": "docker compose down"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.14.0",
+    "@types/node": "^22.9.0",
+    "eslint": "^9.14.0",
+    "eslint-plugin-react-hooks": "^5.0.0",
+    "prettier": "^3.3.3",
+    "rimraf": "^6.0.1",
+    "turbo": "^2.2.3",
+    "typescript": "^5.6.3",
+    "typescript-eslint": "^8.13.0",
+    "vitest": "^2.1.4"
+  }
+}

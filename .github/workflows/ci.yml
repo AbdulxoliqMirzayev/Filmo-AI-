@@ -1,0 +1,182 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # CI NEVER calls a real provider. Every adapter is the offline mock, so a
+  # pull request cannot spend a cent of OpenAI credit.
+  PROVIDER_MODE: mock
+  STORAGE_DRIVER: local
+  NODE_ENV: test
+  AUTH_SECRET: ci-only-secret-value-not-used-in-production
+  INTERNAL_API_TOKEN: ci-only-internal-token
+  CORS_ALLOWED_ORIGINS: http://localhost:3000
+
+jobs:
+  quality:
+    name: Lint, typecheck, unit and integration tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.12.3
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate Prisma client
+        run: pnpm db:generate
+
+      - name: Build workspace packages
+        run: pnpm build --filter='./packages/*'
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Unit and integration tests
+        run: pnpm test
+
+  migrations:
+    name: Migration validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: filmo
+          POSTGRES_PASSWORD: filmo
+          POSTGRES_DB: filmo_ci
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U filmo"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+
+    env:
+      DATABASE_URL: postgresql://filmo:filmo@localhost:5432/filmo_ci?schema=public
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.12.3
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Validate schema and formatting
+        run: pnpm db:validate
+
+      - name: Apply migrations to a clean database
+        run: pnpm db:migrate:deploy
+
+      - name: Fail if the schema has drifted from the migrations
+        # Catches the classic mistake: editing schema.prisma without
+        # generating the matching migration.
+        run: |
+          pnpm --filter @filmo/database exec prisma migrate diff \
+            --from-migrations prisma/migrations \
+            --to-schema-datamodel prisma/schema.prisma \
+            --shadow-database-url "$DATABASE_URL" \
+            --exit-code && echo "No drift detected"
+
+      - name: Seed
+        run: pnpm db:seed
+
+  build:
+    name: Production builds
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.12.3
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm db:generate
+
+      - name: Build every app and package
+        run: pnpm build
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:4000
+          NEXT_PUBLIC_APP_URL: http://localhost:3000
+
+  e2e:
+    name: Playwright smoke tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.12.3
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm db:generate
+
+      - name: Install Playwright browsers
+        run: pnpm --filter @filmo/web exec playwright install --with-deps chromium
+
+      - name: Build the web app
+        run: pnpm --filter @filmo/web build
+        env:
+          # The E2E suite intercepts this origin with page.route, so no API
+          # process is needed.
+          NEXT_PUBLIC_API_URL: http://127.0.0.1:4999
+          NEXT_PUBLIC_APP_URL: http://127.0.0.1:3100
+
+      - name: Run Playwright
+        run: pnpm --filter @filmo/web test:e2e
+        env:
+          CI: 'true'
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report
+          path: apps/web/playwright-report/
+          retention-days: 7
